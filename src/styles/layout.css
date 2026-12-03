@@ -1,0 +1,413 @@
+/* ── Layout primitives ─────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+.section--tight {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.section--cream {
+  background: var(--ivory-deep);
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+/* Eyebrow: small caps label with a leading hairline */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.eyebrow::before {
+  content: '';
+  width: clamp(24px, 4vw, 46px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.eyebrow--muted {
+  color: var(--muted);
+}
+
+.eyebrow--plain::before {
+  display: none;
+}
+
+.section-head {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 62ch;
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  line-height: 1.06;
+}
+
+.section-head .lede {
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.4vw, 1.075rem);
+  max-width: 54ch;
+}
+
+.section-head--split {
+  max-width: none;
+  grid-template-columns: 1fr;
+}
+
+.section-head--split > div {
+  display: grid;
+  gap: 1.1rem;
+}
+
+@media (min-width: 900px) {
+  .section-head--split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+    gap: 2.5rem;
+  }
+  .section-head--split .lede {
+    justify-self: end;
+    text-align: left;
+  }
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--ivory);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:hover {
+  background: var(--terracotta);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn--outline:hover {
+  border-color: var(--ink);
+  background: var(--hover-tint);
+}
+
+.btn--light {
+  background: var(--btn-light-bg);
+  color: var(--btn-light-fg);
+  border-color: var(--btn-light-bg);
+}
+
+.btn--light:hover {
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.btn--whatsapp {
+  background: var(--whatsapp);
+  color: #f4f8f4;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--whatsapp:hover {
+  background: var(--whatsapp-deep);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border-color: transparent;
+  padding-inline: 0.9rem;
+}
+
+.btn--ghost:hover {
+  color: var(--ink);
+  background: var(--hover-tint);
+}
+
+.btn--sm {
+  padding: 0.65rem 1.15rem;
+  font-size: 0.72rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Text link with a growing underline */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--line-strong);
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    gap var(--dur) var(--ease);
+}
+
+.link-arrow:hover {
+  color: var(--terracotta);
+  border-color: var(--terracotta);
+  gap: 0.75rem;
+}
+
+.link-arrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ── Badges & chips ────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--r-pill);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--sage-soft);
+  color: var(--badge-fg);
+  border: 1px solid var(--badge-border);
+}
+
+.badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge--neutral {
+  background: var(--blush-soft);
+  color: var(--terracotta-deep);
+  border-color: rgba(181, 97, 63, 0.25);
+}
+
+/* ── Media frames (images with loading + fallback states) ──── */
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+  border-radius: var(--r-md);
+  isolation: isolate;
+  aspect-ratio: var(--media-ratio, 4 / 5);
+}
+
+/* Hairline that keeps photos from floating on the dark canvas */
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: var(--media-inset);
+  pointer-events: none;
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.media img.is-loaded {
+  opacity: 1;
+}
+
+.media__skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    var(--cream) 30%,
+    var(--cream-warm) 50%,
+    var(--cream) 70%
+  );
+  background-size: 220% 100%;
+  animation: skeleton 1.4s var(--ease) infinite;
+}
+
+@keyframes skeleton {
+  from {
+    background-position: 140% 0;
+  }
+  to {
+    background-position: -40% 0;
+  }
+}
+
+/* Generic loaders shared by the public catalogue and the admin dashboard. */
+.skeleton-line,
+.skeleton-block {
+  background: linear-gradient(
+    100deg,
+    var(--cream) 30%,
+    var(--cream-warm) 50%,
+    var(--cream) 70%
+  );
+  background-size: 220% 100%;
+  animation: skeleton 1.4s var(--ease) infinite;
+  border-radius: var(--r-sm);
+}
+
+.skeleton-line {
+  display: block;
+  height: 0.8rem;
+  border-radius: var(--r-pill);
+}
+
+/* ── Skeleton catalogue cards ───────────────────────────────── */
+.card--skeleton {
+  pointer-events: none;
+}
+
+.card--skeleton .skeleton-block {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 0;
+}
+
+.card--skeleton .card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.contents__row--skeleton {
+  pointer-events: none;
+}
+
+.contents__row--skeleton .contents__label {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.media__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  text-align: center;
+  background: var(--ivory-deep);
+}
+
+.media__fallback img {
+  width: 46%;
+  max-width: 130px;
+  height: auto;
+  opacity: 1;
+}
+
+.media__fallback span {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Numbered index rows (shared by contents) ──────────────── */
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.stat {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.stat__value {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  line-height: 1;
+  font-weight: 500;
+}
+
+.stat__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

@@ -1,0 +1,130 @@
+/* ── Custom orders ─────────────────────────────────────────── */
+.orders__panel {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(1.75rem, 5vw, 3.75rem);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+}
+
+@media (min-width: 960px) {
+  .orders__panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.orders__body {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+
+.orders__body h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.08;
+}
+
+.orders__body p {
+  color: var(--ink-soft);
+  max-width: 50ch;
+  margin: 0;
+}
+
+.orders__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.orders__mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 0.25rem;
+  width: fit-content;
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+  word-break: break-all;
+}
+
+.orders__mail:hover {
+  color: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.orders__mail svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+/* Steps */
+.steps {
+  display: grid;
+  gap: 0;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  padding: clamp(0.95rem, 2vw, 1.25rem) 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.step:last-child {
+  border-bottom: 0;
+}
+
+.step__num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--terracotta);
+  padding-top: 0.15rem;
+}
+
+.step strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.step p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.orders__body .orders__fineprint {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 52ch;
+}
+
+.orders__fineprint svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--sage);
+}

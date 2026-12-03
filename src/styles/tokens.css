@@ -1,0 +1,139 @@
+/* ── Design tokens ─────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --ivory: #fbf7f1;
+  --ivory-deep: #f7f1e8;
+  --cream: #f1e8db;
+  --cream-warm: #ece0d1;
+
+  /* Ink */
+  --ink: #2b2521;
+  --ink-soft: #5b514a;
+  --muted: #8a7e74;
+
+  /* Lines */
+  --line: #e5dbcd;
+  --line-strong: #cfc1b0;
+
+  /* Accents */
+  --blush: #e8cfc9;
+  --blush-soft: #f7ebe7;
+  --terracotta: #b5613f;
+  --terracotta-deep: #9a4f31;
+  --sage: #8b9a80;
+  --sage-soft: #ebf0e6;
+  --whatsapp: #3d5c48;
+  --whatsapp-deep: #2f4a39;
+
+  /* Semantic surfaces & states */
+  --nav-bg: rgba(251, 247, 241, 0.82);
+  --nav-bg-scrolled: #fbf7f1;
+  --chip-bg: rgba(251, 247, 241, 0.92);
+  --chip-fg: #2b2521;
+  --chip-border: #e5dbcd;
+  --image-overlay-bg: rgba(26, 22, 19, 0.86);
+  --image-overlay-fg: #fbf7f1;
+  --hover-tint: rgba(43, 37, 33, 0.05);
+  --hover-tint-strong: rgba(43, 37, 33, 0.08);
+  --backdrop: rgba(43, 37, 33, 0.55);
+  --focus-ring: rgba(181, 97, 63, 0.16);
+  --badge-fg: #2f4a39;
+  --badge-border: rgba(61, 92, 72, 0.22);
+  --stats-bg: #2b2521;
+  --stats-fg: #fbf7f1;
+  --stats-muted: rgba(251, 247, 241, 0.6);
+  --media-inset: transparent;
+
+  /* Buttons that must stay light, even on dark surfaces */
+  --btn-light-bg: #fbf7f1;
+  --btn-light-fg: #2b2521;
+
+  /* Footer stays dark in both themes */
+  --footer-bg: #2b2521;
+  --footer-fg: #fbf7f1;
+  --footer-accent: #e8cfc9;
+
+  /* Type */
+  --font-display: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Shape */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(43, 37, 33, 0.05);
+  --shadow-sm: 0 6px 18px -10px rgba(43, 37, 33, 0.35);
+  --shadow-md: 0 18px 40px -26px rgba(43, 37, 33, 0.45);
+  --shadow-lg: 0 34px 70px -40px rgba(43, 37, 33, 0.55);
+
+  /* Layout */
+  --nav-h: 74px;
+  --maxw: 1260px;
+  --gutter: clamp(1.15rem, 4vw, 3rem);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 0.45s;
+}
+
+/* ── Dark theme ────────────────────────────────────────────────
+   Warm espresso surfaces, soft cream type and lighter terracotta —
+   the same boutique palette, turned down for evening browsing.     */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ivory: #171310;
+  --ivory-deep: #1c1713;
+  --cream: #241e19;
+  --cream-warm: #2d251f;
+
+  --ink: #f5ede2;
+  --ink-soft: #d0c4b6;
+  --muted: #9c8f81;
+
+  --line: #332a23;
+  --line-strong: #4b3d32;
+
+  --blush: #6a4a41;
+  --blush-soft: #2c211d;
+  --terracotta: #dd9573;
+  --terracotta-deep: #eab094;
+  --sage: #a3b99a;
+  --sage-soft: #202a22;
+  --whatsapp: #35664b;
+  --whatsapp-deep: #2b553e;
+
+  --nav-bg: rgba(23, 19, 16, 0.82);
+  --nav-bg-scrolled: #171310;
+  --chip-bg: rgba(23, 19, 16, 0.88);
+  --chip-fg: #f0e8dd;
+  --chip-border: rgba(255, 255, 255, 0.14);
+  --image-overlay-bg: rgba(15, 12, 10, 0.9);
+  --image-overlay-fg: #f5ede2;
+  --hover-tint: rgba(255, 255, 255, 0.06);
+  --hover-tint-strong: rgba(255, 255, 255, 0.1);
+  --backdrop: rgba(6, 5, 4, 0.72);
+  --focus-ring: rgba(221, 149, 115, 0.22);
+  --badge-fg: #bcd8c6;
+  --badge-border: rgba(188, 216, 198, 0.24);
+  --stats-bg: #241e19;
+  --stats-fg: #f5ede2;
+  --stats-muted: rgba(245, 237, 226, 0.62);
+  --media-inset: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  --footer-bg: #0e0b09;
+  --footer-fg: #f5ede2;
+  --footer-accent: #e2bfb6;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 6px 18px -10px rgba(0, 0, 0, 0.65);
+  --shadow-md: 0 18px 40px -26px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 34px 70px -40px rgba(0, 0, 0, 0.9);
+}

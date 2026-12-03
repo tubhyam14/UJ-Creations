@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Crochet placeholder">
+  <rect width="400" height="500" fill="#F1E8DB"/>
+  <g fill="none" stroke="#CFC1B0" stroke-width="2.4" stroke-linecap="round">
+    <path d="M200 120c44 0 78 30 78 66s-34 74-78 74-78-38-78-74 34-66 78-66Z"/>
+    <path d="M143 168c38-24 76-24 114 0"/>
+    <path d="M143 214c38 24 76 24 114 0"/>
+    <path d="M200 120v140"/>
+    <path d="M122 186h156"/>
+  </g>
+  <g fill="none" stroke="#DCCFC0" stroke-width="1.6" stroke-dasharray="6 8">
+    <path d="M60 330h280"/>
+    <path d="M60 366h280"/>
+    <path d="M60 402h200"/>
+  </g>
+  <text x="200" y="452" text-anchor="middle" font-family="Georgia, serif" font-size="17" letter-spacing="4" fill="#8A7E74">PHOTO COMING SOON</text>
+</svg>

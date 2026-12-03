@@ -1,0 +1,126 @@
+/* ── Our story ─────────────────────────────────────────────── */
+.story__grid {
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+@media (min-width: 940px) {
+  .story__grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+}
+
+.story__media-wrap {
+  position: relative;
+}
+
+.story__media {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.story__note {
+  position: absolute;
+  right: -0.5rem;
+  bottom: -1.25rem;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 0.9rem 1.15rem;
+  max-width: 15rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.story__note strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 0.15rem;
+}
+
+.story__note span {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  line-height: 1.5;
+  display: block;
+}
+
+.story__body {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.story__body h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.08;
+}
+
+.story__body p {
+  color: var(--ink-soft);
+  max-width: 58ch;
+}
+
+.story__quote {
+  margin: 0.5rem 0 0;
+  padding: 0.35rem 0 0.35rem 1.4rem;
+  border-left: 2px solid var(--terracotta);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 40ch;
+}
+
+.story__values {
+  display: grid;
+  gap: 0.85rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 620px) {
+  .story__values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.value {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.value__icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blush-soft);
+  color: var(--terracotta);
+  margin-bottom: 0.35rem;
+}
+
+.value__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.value strong {
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.value__copy {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
